@@ -1,0 +1,142 @@
+:root {
+    --navy: #1f3d7a;
+    --blue-text: #2a4d8f;
+    --stripe: #ececec;
+    --border: #9aa5b8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 24px 12px;
+    background: #f2f2f2;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    color: #222;
+    line-height: 1.4;
+}
+
+.sr-only {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+.invoice {
+    max-width: 760px;
+    margin: 0 auto;
+    background: #fff;
+    padding-bottom: 28px;
+    box-shadow: 0 1px 6px rgba(0,0,0,.2);
+}
+
+/* Company header banner */
+.company-header {
+    color: #fff;
+    padding: 22px 20px 20px;
+    background:
+        radial-gradient(ellipse at 20% 120%, rgba(255,255,255,.18) 0%, rgba(255,255,255,0) 55%),
+        linear-gradient(135deg, #0e2a5c 0%, #2b6aa8 45%, #0f3a73 70%, #7d8da3 100%);
+    min-height: 130px;
+}
+.company-header h1 {
+    margin: 0 0 6px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+    font-size: 2rem;
+}
+.company-header p { margin: 0; font-size: .8rem; }
+
+/* Invoice number + date */
+.invoice-info, .parties, .items, .totals, .invoice-footer { margin-left: 20px; margin-right: 20px; }
+.invoice-info { margin-top: 18px; }
+h2 {
+    margin: 0 0 6px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+    font-size: 1.2rem;
+    color: var(--blue-text);
+}
+.invoice-info p { margin: 0; font-size: .8rem; }
+
+/* Bill To / For */
+.parties {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 26px;
+}
+.parties input {
+    display: block;
+    width: 100%;
+    margin-bottom: 4px;
+}
+
+/* Shared input look: borderless until focused */
+input[type=text], input[type=tel], input[type=date], input[type=number] {
+    font: inherit;
+    font-size: .8rem;
+    color: #222;
+    border: 1px solid transparent;
+    background: transparent;
+    padding: 3px 4px;
+}
+input:hover { border-color: #ccd2de; }
+input:focus-visible { outline: 2px solid var(--navy); outline-offset: 1px; background: #fff; }
+
+/* Item table */
+.table-wrap { margin: 28px 20px 0; overflow-x: auto; }
+.items { width: 100%; margin: 0; border-collapse: collapse; border-bottom: 3px solid var(--navy); }
+.items th {
+    background: var(--navy);
+    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: .8rem;
+    padding: 6px 8px;
+    border: 1px solid var(--navy);
+    border-right-color: #fff;
+}
+.items th:last-child { border-right-color: var(--navy); }
+.items th.amount-col { width: 28%; }
+.items td { border: 1px solid var(--border); padding: 0; height: 28px; }
+.items tbody tr:nth-child(even) td { background: var(--stripe); }
+.items td input { width: 100%; height: 100%; padding: 5px 8px; }
+.items td input.amount { text-align: right; }
+
+/* Totals */
+.totals { margin-top: 18px; margin-left: auto; width: 52%; min-width: 260px; }
+.totals-row { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-bottom: 0; }
+.totals-row label { font-size: .7rem; color: #444; text-align: right; }
+.total-box {
+    width: 130px; height: 24px;
+    border: 1px solid var(--border);
+    background: #fff;
+    text-align: center;
+    font-size: .75rem;
+    padding: 4px;
+    display: inline-block;
+}
+output.total-box { line-height: 16px; }
+input[type=number].total-box { padding: 3px; border: 1px solid var(--border); background: #fff; text-align: center; }
+.totals-row.grand { margin-top: 2px; }
+.totals-row.grand label { font-size: .95rem; color: #222; }
+.totals-row.grand .total-box { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+/* Footer notes */
+.invoice-footer { margin-top: 26px; font-size: .65rem; }
+.invoice-footer p { margin: 0 0 4px; }
+
+/* Smaller screens */
+@media (max-width: 560px) {
+    body { padding: 0; }
+    .company-header h1 { font-size: 1.6rem; }
+    .parties { grid-template-columns: 1fr; gap: 14px; }
+    .totals { width: auto; min-width: 0; margin-left: 20px; margin-right: 20px; }
+    .totals-row { justify-content: space-between; }
+    .total-box { width: 120px; }
+}
+
+@media print {
+    body { background: #fff; padding: 0; }
+    .invoice { box-shadow: none; }
+}
